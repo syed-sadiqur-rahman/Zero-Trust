@@ -1,0 +1,95 @@
+{
+ "requests": 2000,
+ "decisions": {
+  "DENY": 84,
+  "ALLOW": 1417,
+  "DENY_ROLE": 341,
+  "DENY_SOD": 33,
+  "DENY_STEPUP": 36,
+  "STEPUP": 89
+ },
+ "heads_verified": true,
+ "n_sth": 1199,
+ "anchored": 95,
+ "log_size": 2480,
+ "evidence_records": 2268,
+ "evidence_bytes_per_request": 244.2155,
+ "completeness": 1.0,
+ "complete": 2000,
+ "coverage": {
+  "ACC": true,
+  "SOD": true,
+  "ENC": true,
+  "MFA": true,
+  "CHG": true,
+  "INT": true,
+  "MON": true
+ },
+ "latency_ms": {
+  "read_cached": {
+   "mean": 3.230599377010552,
+   "sd": 20.26329984095215,
+   "median": 0.11393450000696248,
+   "p95": 0.24839600007453555,
+   "max": 144.2691700000296,
+   "n": 1244
+  },
+  "read_newkey": {
+   "mean": 145.70143285999848,
+   "sd": 24.243934624682215,
+   "median": 149.30072850000897,
+   "p95": 177.10843599991222,
+   "max": 178.57283299997562,
+   "n": 50
+  },
+  "post": {
+   "mean": 1.544175882076105,
+   "sd": 2.7152055762446445,
+   "median": 1.2175200000115183,
+   "p95": 1.3761390000581741,
+   "max": 36.973350999915056,
+   "n": 212
+  },
+  "deny": {
+   "mean": 0.07051915587120314,
+   "sd": 0.1196433709154784,
+   "median": 0.06969050002680888,
+   "p95": 0.11408000000301399,
+   "max": 2.5363790000483277,
+   "n": 494
+  }
+ },
+ "keys_issued": 54,
+ "header_opens": 79,
+ "role_denials": {
+  "observed": 341,
+  "expected_from_design": 345.8,
+  "causes": {
+   "from_SYS_role (empty permission set)": 254,
+   "from_10pct_random_branch": 87
+  }
+ },
+ "completeness_by_class": {
+  "denied: decision record": {
+   "n": 494,
+   "complete": 494
+  },
+  "granted read, new key: decision + key issuance for (u, e, band)": {
+   "n": 49,
+   "complete": 49
+  },
+  "granted read, cached key: decision + key issuance for (u, e, band)": {
+   "n": 1243,
+   "complete": 1243
+  },
+  "granted posting: decision + key issuance + write + inclusion": {
+   "n": 212,
+   "complete": 212
+  },
+  "granted read without key: decision": {
+   "n": 2,
+   "complete": 2
+  }
+ },
+ "seed": 20261231
+}

@@ -1,0 +1,147 @@
+{
+ "ablation_workload_v2": {
+  "C0 IAM+MFA baseline": {
+   "n": 2000,
+   "allow": 2000,
+   "challenge": 0,
+   "deny": 0,
+   "challenge_failed": 0,
+   "denial_rate": [
+    0.0,
+    0.0,
+    0.19
+   ],
+   "challenge_rate": [
+    0.0,
+    0.0,
+    0.19
+   ],
+   "dual_held_rate": 0.0
+  },
+  "C1 +risk gating": {
+   "n": 2000,
+   "allow": 1843,
+   "challenge": 126,
+   "deny": 7,
+   "challenge_failed": 5,
+   "dual_held": 19,
+   "denial_rate": [
+    0.35,
+    0.17,
+    0.72
+   ],
+   "challenge_rate": [
+    6.55,
+    5.55,
+    7.72
+   ],
+   "dual_held_rate": 0.95
+  },
+  "C2 +micro-segmentation": {
+   "n": 2000,
+   "allow": 1843,
+   "challenge": 126,
+   "deny": 7,
+   "challenge_failed": 5,
+   "dual_held": 19,
+   "denial_rate": [
+    0.35,
+    0.17,
+    0.72
+   ],
+   "challenge_rate": [
+    6.55,
+    5.55,
+    7.72
+   ],
+   "dual_held_rate": 0.95
+  },
+  "C3 +symmetric KEK release": {
+   "n": 2000,
+   "allow": 1843,
+   "challenge": 126,
+   "deny": 7,
+   "challenge_failed": 5,
+   "dual_held": 19,
+   "denial_rate": [
+    0.35,
+    0.17,
+    0.72
+   ],
+   "challenge_rate": [
+    6.55,
+    5.55,
+    7.72
+   ],
+   "dual_held_rate": 0.95
+  },
+  "C4 +CP-ABE (instead of C3)": {
+   "n": 2000,
+   "allow": 1843,
+   "challenge": 126,
+   "deny": 7,
+   "challenge_failed": 5,
+   "dual_held": 19,
+   "denial_rate": [
+    0.35,
+    0.17,
+    0.72
+   ],
+   "challenge_rate": [
+    6.55,
+    5.55,
+    7.72
+   ],
+   "dual_held_rate": 0.95
+  },
+  "C5 full (C4 + Merkle)": {
+   "n": 2000,
+   "allow": 1843,
+   "challenge": 126,
+   "deny": 7,
+   "challenge_failed": 5,
+   "dual_held": 19,
+   "denial_rate": [
+    0.35,
+    0.17,
+    0.72
+   ],
+   "challenge_rate": [
+    6.55,
+    5.55,
+    7.72
+   ],
+   "dual_held_rate": 0.95
+  },
+  "C6 symmetric full (C3 + Merkle)": {
+   "n": 2000,
+   "allow": 1843,
+   "challenge": 126,
+   "deny": 7,
+   "challenge_failed": 5,
+   "dual_held": 19,
+   "denial_rate": [
+    0.35,
+    0.17,
+    0.72
+   ],
+   "challenge_rate": [
+    6.55,
+    5.55,
+    7.72
+   ],
+   "dual_held_rate": 0.95
+  }
+ },
+ "population_20000_v2": {
+  "allow": 18628,
+  "stepup": 1182,
+  "dual": 190,
+  "deny": 0,
+  "n": 20000,
+  "writes": 3299,
+  "writes_denied": 0,
+  "writes_dual": 190,
+  "writes_stepup": 564
+ }
+}

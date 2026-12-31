@@ -1,0 +1,146 @@
+[
+ {
+  "category": "Credential theft",
+  "n": 500,
+  "b0": 0,
+  "zta": 424,
+  "b0_pct": 0.0,
+  "zta_pct": 84.8,
+  "b0_ci": [
+   0.0,
+   0.8
+  ],
+  "zta_ci": [
+   81.4,
+   87.7
+  ],
+  "delta_pp": 84.8,
+  "z": 27.13,
+  "p": 4.2012987875952766e-162,
+  "h": 2.34,
+  "miss_reduction_pct": 84.8,
+  "mcnemar": {
+   "b0_only": 0,
+   "zta_only": 424,
+   "p_exact": 4.616489308892868e-128
+  },
+  "p_holm": 1.6805195150381107e-161
+ },
+ {
+  "category": "Insider threat",
+  "n": 500,
+  "b0": 0,
+  "zta": 240,
+  "b0_pct": 0.0,
+  "zta_pct": 48.0,
+  "b0_ci": [
+   0.0,
+   0.8
+  ],
+  "zta_ci": [
+   43.7,
+   52.4
+  ],
+  "delta_pp": 48.0,
+  "z": 17.77,
+  "p": 1.196916241055259e-70,
+  "h": 1.53,
+  "miss_reduction_pct": 48.0,
+  "mcnemar": {
+   "b0_only": 0,
+   "zta_only": 240,
+   "p_exact": 1.131959884853339e-72
+  },
+  "p_holm": 1.196916241055259e-70
+ },
+ {
+  "category": "Data tampering",
+  "n": 500,
+  "b0": 0,
+  "zta": 500,
+  "b0_pct": 0.0,
+  "zta_pct": 100.0,
+  "b0_ci": [
+   0.0,
+   0.8
+  ],
+  "zta_ci": [
+   99.2,
+   100.0
+  ],
+  "delta_pp": 100.0,
+  "z": 31.62,
+  "p": 1.795832784800317e-219,
+  "h": 3.14,
+  "miss_reduction_pct": 100.0,
+  "mcnemar": {
+   "b0_only": 0,
+   "zta_only": 500,
+   "p_exact": 6.10987272699921e-151
+  },
+  "p_holm": 8.979163924001585e-219
+ },
+ {
+  "category": "API abuse",
+  "n": 500,
+  "b0": 100,
+  "zta": 500,
+  "b0_pct": 20.0,
+  "zta_pct": 100.0,
+  "b0_ci": [
+   16.7,
+   23.7
+  ],
+  "zta_ci": [
+   99.2,
+   100.0
+  ],
+  "delta_pp": 80.0,
+  "z": 25.82,
+  "p": 5.302850374626337e-147,
+  "h": 2.21,
+  "miss_reduction_pct": 100.0,
+  "mcnemar": {
+   "b0_only": 0,
+   "zta_only": 400,
+   "p_exact": 7.745183829698637e-121
+  },
+  "p_holm": 1.5908551123879013e-146
+ },
+ {
+  "category": "Lateral movement",
+  "n": 500,
+  "b0": 0,
+  "zta": 375,
+  "b0_pct": 0.0,
+  "zta_pct": 75.0,
+  "b0_ci": [
+   0.0,
+   0.8
+  ],
+  "zta_ci": [
+   71.0,
+   78.6
+  ],
+  "delta_pp": 75.0,
+  "z": 24.49,
+  "p": 1.6741679846916922e-132,
+  "h": 2.09,
+  "miss_reduction_pct": 75.0,
+  "mcnemar": {
+   "b0_only": 0,
+   "zta_only": 375,
+   "p_exact": 2.598852441411225e-113
+  },
+  "p_holm": 3.3483359693833844e-132
+ },
+ {
+  "category": "Pooled",
+  "n": 2500,
+  "b0": 100,
+  "zta": 2039,
+  "b0_pct": 4.0,
+  "zta_pct": 81.56,
+  "miss_reduction_pct": 80.8
+ }
+]

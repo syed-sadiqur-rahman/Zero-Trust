@@ -1,0 +1,16 @@
+{
+ "same_period_read": true,
+ "earlier_period_read_refused": true,
+ "window_period_0_refused": true,
+ "window_period_1_released": true,
+ "matrix_FA_APR_refused": true,
+ "high_value_post_held": true,
+ "self_second_approval_rejected": true,
+ "FA_second_approval_rejected": true,
+ "independent_second_approval_releases": true,
+ "dual_approved_post_accepted_by_ledger": true,
+ "stepup_write_posted": true,
+ "every_sth_anchored": true,
+ "rewrap_old_kek_fails_new_works": true,
+ "default_params_are_original": true
+}

@@ -1,0 +1,268 @@
+{
+ "integer_check": {
+  "Credential theft": {
+   "b0_count": 336.0,
+   "zta_count": 446.5,
+   "b0_possible": true,
+   "zta_possible": false
+  },
+  "Insider threat": {
+   "b0_count": 307.5,
+   "zta_count": 428.0,
+   "b0_possible": false,
+   "zta_possible": true
+  },
+  "Data tampering": {
+   "b0_count": 411.5,
+   "zta_count": 471.0,
+   "b0_possible": false,
+   "zta_possible": true
+  },
+  "API abuse": {
+   "b0_count": 334.0,
+   "zta_count": 443.5,
+   "b0_possible": true,
+   "zta_possible": false
+  },
+  "Lateral movement": {
+   "b0_count": 297.0,
+   "zta_count": 437.0,
+   "b0_possible": true,
+   "zta_possible": true
+  }
+ },
+ "recomputed_from_percentages": {
+  "Credential theft": {
+   "z_pub": 8.47,
+   "z_recomputed": 8.47,
+   "h_pub": 0.55,
+   "h_recomputed": 0.55,
+   "miss_red_pub": 67.4,
+   "miss_red_recomputed": 67.4,
+   "ci_b0_pub": [
+    63.0,
+    71.2
+   ],
+   "ci_b0_recomputed": [
+    63.0,
+    71.2
+   ],
+   "ci_zta_pub": [
+    86.3,
+    91.7
+   ],
+   "ci_zta_recomputed": [
+    86.3,
+    91.7
+   ]
+  },
+  "Insider threat": {
+   "z_pub": 8.64,
+   "z_recomputed": 8.64,
+   "h_pub": 0.56,
+   "h_recomputed": 0.56,
+   "miss_red_pub": 62.6,
+   "miss_red_recomputed": 62.6,
+   "ci_b0_pub": [
+    57.2,
+    65.7
+   ],
+   "ci_b0_recomputed": [
+    57.2,
+    65.7
+   ],
+   "ci_zta_pub": [
+    82.3,
+    88.4
+   ],
+   "ci_zta_recomputed": [
+    82.3,
+    88.4
+   ]
+  },
+  "Data tampering": {
+   "z_pub": 5.84,
+   "z_recomputed": 5.84,
+   "h_pub": 0.38,
+   "h_recomputed": 0.38,
+   "miss_red_pub": 67.2,
+   "miss_red_recomputed": 67.2,
+   "ci_b0_pub": [
+    78.7,
+    85.4
+   ],
+   "ci_b0_recomputed": [
+    78.7,
+    85.4
+   ],
+   "ci_zta_pub": [
+    91.8,
+    95.9
+   ],
+   "ci_zta_recomputed": [
+    91.8,
+    95.9
+   ]
+  },
+  "API abuse": {
+   "z_pub": 8.33,
+   "z_recomputed": 8.33,
+   "h_pub": 0.54,
+   "h_recomputed": 0.54,
+   "miss_red_pub": 66.0,
+   "miss_red_recomputed": 66.0,
+   "ci_b0_pub": [
+    62.6,
+    70.8
+   ],
+   "ci_b0_recomputed": [
+    62.6,
+    70.8
+   ],
+   "ci_zta_pub": [
+    85.6,
+    91.2
+   ],
+   "ci_zta_recomputed": [
+    85.6,
+    91.2
+   ]
+  },
+  "Lateral movement": {
+   "z_pub": 10.02,
+   "z_recomputed": 10.02,
+   "h_pub": 0.66,
+   "h_recomputed": 0.66,
+   "miss_red_pub": 69.0,
+   "miss_red_recomputed": 69.0,
+   "ci_b0_pub": [
+    55.0,
+    63.6
+   ],
+   "ci_b0_recomputed": [
+    55.0,
+    63.6
+   ],
+   "ci_zta_pub": [
+    84.2,
+    90.0
+   ],
+   "ci_zta_recomputed": [
+    84.2,
+    90.0
+   ]
+  }
+ },
+ "rounding_sensitivity_NOT_DATA": {
+  "Credential theft": {
+   "candidate_pairs": [
+    [
+     336,
+     446
+    ],
+    [
+     336,
+     447
+    ],
+    [
+     336,
+     446
+    ],
+    [
+     336,
+     447
+    ]
+   ],
+   "z_min": 8.42,
+   "z_max": 8.52
+  },
+  "Insider threat": {
+   "candidate_pairs": [
+    [
+     307,
+     428
+    ],
+    [
+     307,
+     428
+    ],
+    [
+     308,
+     428
+    ],
+    [
+     308,
+     428
+    ]
+   ],
+   "z_min": 8.61,
+   "z_max": 8.67
+  },
+  "Data tampering": {
+   "candidate_pairs": [
+    [
+     411,
+     471
+    ],
+    [
+     411,
+     471
+    ],
+    [
+     412,
+     471
+    ],
+    [
+     412,
+     471
+    ]
+   ],
+   "z_min": 5.8,
+   "z_max": 5.88
+  },
+  "API abuse": {
+   "candidate_pairs": [
+    [
+     334,
+     443
+    ],
+    [
+     334,
+     444
+    ],
+    [
+     334,
+     443
+    ],
+    [
+     334,
+     444
+    ]
+   ],
+   "z_min": 8.28,
+   "z_max": 8.37
+  },
+  "Lateral movement": {
+   "candidate_pairs": [
+    [
+     297,
+     437
+    ],
+    [
+     297,
+     437
+    ],
+    [
+     297,
+     437
+    ],
+    [
+     297,
+     437
+    ]
+   ],
+   "z_min": 10.02,
+   "z_max": 10.02
+  }
+ }
+}

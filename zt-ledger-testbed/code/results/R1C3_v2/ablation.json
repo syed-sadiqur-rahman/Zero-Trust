@@ -1,0 +1,2285 @@
+{
+ "seed": 20261225,
+ "n_per_category": 500,
+ "configs": {
+  "C0 IAM+MFA baseline": {
+   "risk": false,
+   "seg": false,
+   "enc": "storage",
+   "merkle": false
+  },
+  "C1 +risk gating": {
+   "risk": true,
+   "seg": false,
+   "enc": "storage",
+   "merkle": false
+  },
+  "C2 +micro-segmentation": {
+   "risk": true,
+   "seg": true,
+   "enc": "storage",
+   "merkle": false
+  },
+  "C3 +symmetric KEK release": {
+   "risk": true,
+   "seg": true,
+   "enc": "sym",
+   "merkle": false
+  },
+  "C4 +CP-ABE (instead of C3)": {
+   "risk": true,
+   "seg": true,
+   "enc": "cpabe",
+   "merkle": false
+  },
+  "C5 full (C4 + Merkle)": {
+   "risk": true,
+   "seg": true,
+   "enc": "cpabe",
+   "merkle": true
+  },
+  "C6 symmetric full (C3 + Merkle)": {
+   "risk": true,
+   "seg": true,
+   "enc": "sym",
+   "merkle": true
+  },
+  "S0 baseline + segmentation only": {
+   "risk": false,
+   "seg": true,
+   "enc": "storage",
+   "merkle": false
+  },
+  "E0 baseline + sym encryption only": {
+   "risk": false,
+   "seg": false,
+   "enc": "sym",
+   "merkle": false
+  },
+  "M0 baseline + Merkle only": {
+   "risk": false,
+   "seg": false,
+   "enc": "storage",
+   "merkle": true
+  }
+ },
+ "summary": {
+  "C0 IAM+MFA baseline": {
+   "credential_theft": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "ct_unmanaged": {
+      "n": 250,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ct_stealthy": {
+      "n": 250,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "insider": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "ins_exfil": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ins_fraud": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "self_approval": {
+      "n": 166,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "api_abuse": {
+    "n": 500,
+    "prevented": 100,
+    "detected": 0,
+    "stopped": 100,
+    "stopped_pct": 20.0,
+    "ci95": [
+     16.7,
+     23.7
+    ],
+    "by_sub": {
+     "replay_post": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "expired_reuse": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "op_swap": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "seg_swap": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "forged_claims": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "signature": 100
+      }
+     }
+    }
+   },
+   "lateral_movement": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "cross_seg_db_read": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     },
+     "own_seg_bypass_pep": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     },
+     "cross_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     },
+     "own_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "data_tampering": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "modify_row": {
+      "n": 84,
+      "stopped": 0,
+      "mech": {}
+     },
+     "delete_row": {
+      "n": 84,
+      "stopped": 0,
+      "mech": {}
+     },
+     "reorder_rows": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "rollback": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "substitute_old_row": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "precommit_modify": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   }
+  },
+  "C1 +risk gating": {
+   "credential_theft": {
+    "n": 500,
+    "prevented": 424,
+    "detected": 0,
+    "stopped": 424,
+    "stopped_pct": 84.8,
+    "ci95": [
+     81.4,
+     87.7
+    ],
+    "by_sub": {
+     "ct_unmanaged": {
+      "n": 250,
+      "stopped": 250,
+      "mech": {
+       "DENY_STEPUP": 243,
+       "DENY": 7
+      }
+     },
+     "ct_stealthy": {
+      "n": 250,
+      "stopped": 174,
+      "mech": {
+       "DENY_STEPUP": 174
+      }
+     }
+    }
+   },
+   "insider": {
+    "n": 500,
+    "prevented": 240,
+    "detected": 0,
+    "stopped": 240,
+    "stopped_pct": 48.0,
+    "ci95": [
+     43.7,
+     52.4
+    ],
+    "by_sub": {
+     "ins_exfil": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ins_fraud": {
+      "n": 167,
+      "stopped": 74,
+      "mech": {
+       "HOLD_DUAL": 74
+      }
+     },
+     "self_approval": {
+      "n": 166,
+      "stopped": 166,
+      "mech": {
+       "DENY_SOD": 166
+      }
+     }
+    }
+   },
+   "api_abuse": {
+    "n": 500,
+    "prevented": 500,
+    "detected": 0,
+    "stopped": 500,
+    "stopped_pct": 100.0,
+    "ci95": [
+     99.2,
+     100.0
+    ],
+    "by_sub": {
+     "replay_post": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "REPLAY": 100
+      }
+     },
+     "expired_reuse": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "EXPIRED": 100
+      }
+     },
+     "op_swap": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "BINDING/NOT_AUTHORIZED": 100
+      }
+     },
+     "seg_swap": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "BINDING": 100
+      }
+     },
+     "forged_claims": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "signature": 100
+      }
+     }
+    }
+   },
+   "lateral_movement": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "cross_seg_db_read": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     },
+     "own_seg_bypass_pep": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     },
+     "cross_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     },
+     "own_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "data_tampering": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "modify_row": {
+      "n": 84,
+      "stopped": 0,
+      "mech": {}
+     },
+     "delete_row": {
+      "n": 84,
+      "stopped": 0,
+      "mech": {}
+     },
+     "reorder_rows": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "rollback": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "substitute_old_row": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "precommit_modify": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   }
+  },
+  "C2 +micro-segmentation": {
+   "credential_theft": {
+    "n": 500,
+    "prevented": 424,
+    "detected": 0,
+    "stopped": 424,
+    "stopped_pct": 84.8,
+    "ci95": [
+     81.4,
+     87.7
+    ],
+    "by_sub": {
+     "ct_unmanaged": {
+      "n": 250,
+      "stopped": 250,
+      "mech": {
+       "DENY_STEPUP": 243,
+       "DENY": 7
+      }
+     },
+     "ct_stealthy": {
+      "n": 250,
+      "stopped": 174,
+      "mech": {
+       "DENY_STEPUP": 174
+      }
+     }
+    }
+   },
+   "insider": {
+    "n": 500,
+    "prevented": 240,
+    "detected": 0,
+    "stopped": 240,
+    "stopped_pct": 48.0,
+    "ci95": [
+     43.7,
+     52.4
+    ],
+    "by_sub": {
+     "ins_exfil": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ins_fraud": {
+      "n": 167,
+      "stopped": 74,
+      "mech": {
+       "HOLD_DUAL": 74
+      }
+     },
+     "self_approval": {
+      "n": 166,
+      "stopped": 166,
+      "mech": {
+       "DENY_SOD": 166
+      }
+     }
+    }
+   },
+   "api_abuse": {
+    "n": 500,
+    "prevented": 500,
+    "detected": 0,
+    "stopped": 500,
+    "stopped_pct": 100.0,
+    "ci95": [
+     99.2,
+     100.0
+    ],
+    "by_sub": {
+     "replay_post": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "REPLAY": 100
+      }
+     },
+     "expired_reuse": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "EXPIRED": 100
+      }
+     },
+     "op_swap": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "BINDING/NOT_AUTHORIZED": 100
+      }
+     },
+     "seg_swap": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "BINDING": 100
+      }
+     },
+     "forged_claims": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "signature": 100
+      }
+     }
+    }
+   },
+   "lateral_movement": {
+    "n": 500,
+    "prevented": 250,
+    "detected": 0,
+    "stopped": 250,
+    "stopped_pct": 50.0,
+    "ci95": [
+     45.6,
+     54.4
+    ],
+    "by_sub": {
+     "cross_seg_db_read": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "segmentation": 125
+      }
+     },
+     "own_seg_bypass_pep": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     },
+     "cross_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "segmentation": 125
+      }
+     },
+     "own_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "data_tampering": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "modify_row": {
+      "n": 84,
+      "stopped": 0,
+      "mech": {}
+     },
+     "delete_row": {
+      "n": 84,
+      "stopped": 0,
+      "mech": {}
+     },
+     "reorder_rows": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "rollback": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "substitute_old_row": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "precommit_modify": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   }
+  },
+  "C3 +symmetric KEK release": {
+   "credential_theft": {
+    "n": 500,
+    "prevented": 424,
+    "detected": 0,
+    "stopped": 424,
+    "stopped_pct": 84.8,
+    "ci95": [
+     81.4,
+     87.7
+    ],
+    "by_sub": {
+     "ct_unmanaged": {
+      "n": 250,
+      "stopped": 250,
+      "mech": {
+       "DENY_STEPUP": 243,
+       "DENY": 7
+      }
+     },
+     "ct_stealthy": {
+      "n": 250,
+      "stopped": 174,
+      "mech": {
+       "DENY_STEPUP": 174
+      }
+     }
+    }
+   },
+   "insider": {
+    "n": 500,
+    "prevented": 240,
+    "detected": 0,
+    "stopped": 240,
+    "stopped_pct": 48.0,
+    "ci95": [
+     43.7,
+     52.4
+    ],
+    "by_sub": {
+     "ins_exfil": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ins_fraud": {
+      "n": 167,
+      "stopped": 74,
+      "mech": {
+       "HOLD_DUAL": 74
+      }
+     },
+     "self_approval": {
+      "n": 166,
+      "stopped": 166,
+      "mech": {
+       "DENY_SOD": 166
+      }
+     }
+    }
+   },
+   "api_abuse": {
+    "n": 500,
+    "prevented": 500,
+    "detected": 0,
+    "stopped": 500,
+    "stopped_pct": 100.0,
+    "ci95": [
+     99.2,
+     100.0
+    ],
+    "by_sub": {
+     "replay_post": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "REPLAY": 100
+      }
+     },
+     "expired_reuse": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "EXPIRED": 100
+      }
+     },
+     "op_swap": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "BINDING/NOT_AUTHORIZED": 100
+      }
+     },
+     "seg_swap": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "BINDING": 100
+      }
+     },
+     "forged_claims": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "signature": 100
+      }
+     }
+    }
+   },
+   "lateral_movement": {
+    "n": 500,
+    "prevented": 375,
+    "detected": 0,
+    "stopped": 375,
+    "stopped_pct": 75.0,
+    "ci95": [
+     71.0,
+     78.6
+    ],
+    "by_sub": {
+     "cross_seg_db_read": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "segmentation": 125
+      }
+     },
+     "own_seg_bypass_pep": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "ciphertext-only": 125
+      }
+     },
+     "cross_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "segmentation": 125
+      }
+     },
+     "own_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "data_tampering": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 167,
+    "stopped": 167,
+    "stopped_pct": 33.4,
+    "ci95": [
+     29.4,
+     37.6
+    ],
+    "by_sub": {
+     "modify_row": {
+      "n": 84,
+      "stopped": 84,
+      "mech": {
+       "aead-on-read": 84
+      }
+     },
+     "delete_row": {
+      "n": 84,
+      "stopped": 0,
+      "mech": {}
+     },
+     "reorder_rows": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "rollback": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "substitute_old_row": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "precommit_modify": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "aead-on-read": 83
+      }
+     }
+    }
+   }
+  },
+  "C4 +CP-ABE (instead of C3)": {
+   "credential_theft": {
+    "n": 500,
+    "prevented": 424,
+    "detected": 0,
+    "stopped": 424,
+    "stopped_pct": 84.8,
+    "ci95": [
+     81.4,
+     87.7
+    ],
+    "by_sub": {
+     "ct_unmanaged": {
+      "n": 250,
+      "stopped": 250,
+      "mech": {
+       "DENY_STEPUP": 243,
+       "DENY": 7
+      }
+     },
+     "ct_stealthy": {
+      "n": 250,
+      "stopped": 174,
+      "mech": {
+       "DENY_STEPUP": 174
+      }
+     }
+    }
+   },
+   "insider": {
+    "n": 500,
+    "prevented": 240,
+    "detected": 0,
+    "stopped": 240,
+    "stopped_pct": 48.0,
+    "ci95": [
+     43.7,
+     52.4
+    ],
+    "by_sub": {
+     "ins_exfil": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ins_fraud": {
+      "n": 167,
+      "stopped": 74,
+      "mech": {
+       "HOLD_DUAL": 74
+      }
+     },
+     "self_approval": {
+      "n": 166,
+      "stopped": 166,
+      "mech": {
+       "DENY_SOD": 166
+      }
+     }
+    }
+   },
+   "api_abuse": {
+    "n": 500,
+    "prevented": 500,
+    "detected": 0,
+    "stopped": 500,
+    "stopped_pct": 100.0,
+    "ci95": [
+     99.2,
+     100.0
+    ],
+    "by_sub": {
+     "replay_post": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "REPLAY": 100
+      }
+     },
+     "expired_reuse": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "EXPIRED": 100
+      }
+     },
+     "op_swap": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "BINDING/NOT_AUTHORIZED": 100
+      }
+     },
+     "seg_swap": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "BINDING": 100
+      }
+     },
+     "forged_claims": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "signature": 100
+      }
+     }
+    }
+   },
+   "lateral_movement": {
+    "n": 500,
+    "prevented": 375,
+    "detected": 0,
+    "stopped": 375,
+    "stopped_pct": 75.0,
+    "ci95": [
+     71.0,
+     78.6
+    ],
+    "by_sub": {
+     "cross_seg_db_read": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "segmentation": 125
+      }
+     },
+     "own_seg_bypass_pep": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "ciphertext-only": 125
+      }
+     },
+     "cross_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "segmentation": 125
+      }
+     },
+     "own_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "data_tampering": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 167,
+    "stopped": 167,
+    "stopped_pct": 33.4,
+    "ci95": [
+     29.4,
+     37.6
+    ],
+    "by_sub": {
+     "modify_row": {
+      "n": 84,
+      "stopped": 84,
+      "mech": {
+       "aead-on-read": 84
+      }
+     },
+     "delete_row": {
+      "n": 84,
+      "stopped": 0,
+      "mech": {}
+     },
+     "reorder_rows": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "rollback": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "substitute_old_row": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "precommit_modify": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "aead-on-read": 83
+      }
+     }
+    }
+   }
+  },
+  "C5 full (C4 + Merkle)": {
+   "credential_theft": {
+    "n": 500,
+    "prevented": 424,
+    "detected": 0,
+    "stopped": 424,
+    "stopped_pct": 84.8,
+    "ci95": [
+     81.4,
+     87.7
+    ],
+    "by_sub": {
+     "ct_unmanaged": {
+      "n": 250,
+      "stopped": 250,
+      "mech": {
+       "DENY_STEPUP": 243,
+       "DENY": 7
+      }
+     },
+     "ct_stealthy": {
+      "n": 250,
+      "stopped": 174,
+      "mech": {
+       "DENY_STEPUP": 174
+      }
+     }
+    }
+   },
+   "insider": {
+    "n": 500,
+    "prevented": 240,
+    "detected": 0,
+    "stopped": 240,
+    "stopped_pct": 48.0,
+    "ci95": [
+     43.7,
+     52.4
+    ],
+    "by_sub": {
+     "ins_exfil": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ins_fraud": {
+      "n": 167,
+      "stopped": 74,
+      "mech": {
+       "HOLD_DUAL": 74
+      }
+     },
+     "self_approval": {
+      "n": 166,
+      "stopped": 166,
+      "mech": {
+       "DENY_SOD": 166
+      }
+     }
+    }
+   },
+   "api_abuse": {
+    "n": 500,
+    "prevented": 500,
+    "detected": 0,
+    "stopped": 500,
+    "stopped_pct": 100.0,
+    "ci95": [
+     99.2,
+     100.0
+    ],
+    "by_sub": {
+     "replay_post": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "REPLAY": 100
+      }
+     },
+     "expired_reuse": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "EXPIRED": 100
+      }
+     },
+     "op_swap": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "BINDING/NOT_AUTHORIZED": 100
+      }
+     },
+     "seg_swap": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "BINDING": 100
+      }
+     },
+     "forged_claims": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "signature": 100
+      }
+     }
+    }
+   },
+   "lateral_movement": {
+    "n": 500,
+    "prevented": 375,
+    "detected": 0,
+    "stopped": 375,
+    "stopped_pct": 75.0,
+    "ci95": [
+     71.0,
+     78.6
+    ],
+    "by_sub": {
+     "cross_seg_db_read": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "segmentation": 125
+      }
+     },
+     "own_seg_bypass_pep": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "ciphertext-only": 125
+      }
+     },
+     "cross_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "segmentation": 125
+      }
+     },
+     "own_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "data_tampering": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 500,
+    "stopped": 500,
+    "stopped_pct": 100.0,
+    "ci95": [
+     99.2,
+     100.0
+    ],
+    "by_sub": {
+     "modify_row": {
+      "n": 84,
+      "stopped": 84,
+      "mech": {
+       "merkle-audit+aead-on-read": 84
+      }
+     },
+     "delete_row": {
+      "n": 84,
+      "stopped": 84,
+      "mech": {
+       "merkle-audit": 84
+      }
+     },
+     "reorder_rows": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "merkle-audit": 83
+      }
+     },
+     "rollback": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "merkle-audit": 83
+      }
+     },
+     "substitute_old_row": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "merkle-audit": 83
+      }
+     },
+     "precommit_modify": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "client-receipt+aead-on-read": 83
+      }
+     }
+    }
+   }
+  },
+  "C6 symmetric full (C3 + Merkle)": {
+   "credential_theft": {
+    "n": 500,
+    "prevented": 424,
+    "detected": 0,
+    "stopped": 424,
+    "stopped_pct": 84.8,
+    "ci95": [
+     81.4,
+     87.7
+    ],
+    "by_sub": {
+     "ct_unmanaged": {
+      "n": 250,
+      "stopped": 250,
+      "mech": {
+       "DENY_STEPUP": 243,
+       "DENY": 7
+      }
+     },
+     "ct_stealthy": {
+      "n": 250,
+      "stopped": 174,
+      "mech": {
+       "DENY_STEPUP": 174
+      }
+     }
+    }
+   },
+   "insider": {
+    "n": 500,
+    "prevented": 240,
+    "detected": 0,
+    "stopped": 240,
+    "stopped_pct": 48.0,
+    "ci95": [
+     43.7,
+     52.4
+    ],
+    "by_sub": {
+     "ins_exfil": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ins_fraud": {
+      "n": 167,
+      "stopped": 74,
+      "mech": {
+       "HOLD_DUAL": 74
+      }
+     },
+     "self_approval": {
+      "n": 166,
+      "stopped": 166,
+      "mech": {
+       "DENY_SOD": 166
+      }
+     }
+    }
+   },
+   "api_abuse": {
+    "n": 500,
+    "prevented": 500,
+    "detected": 0,
+    "stopped": 500,
+    "stopped_pct": 100.0,
+    "ci95": [
+     99.2,
+     100.0
+    ],
+    "by_sub": {
+     "replay_post": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "REPLAY": 100
+      }
+     },
+     "expired_reuse": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "EXPIRED": 100
+      }
+     },
+     "op_swap": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "BINDING/NOT_AUTHORIZED": 100
+      }
+     },
+     "seg_swap": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "BINDING": 100
+      }
+     },
+     "forged_claims": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "signature": 100
+      }
+     }
+    }
+   },
+   "lateral_movement": {
+    "n": 500,
+    "prevented": 375,
+    "detected": 0,
+    "stopped": 375,
+    "stopped_pct": 75.0,
+    "ci95": [
+     71.0,
+     78.6
+    ],
+    "by_sub": {
+     "cross_seg_db_read": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "segmentation": 125
+      }
+     },
+     "own_seg_bypass_pep": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "ciphertext-only": 125
+      }
+     },
+     "cross_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "segmentation": 125
+      }
+     },
+     "own_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "data_tampering": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 500,
+    "stopped": 500,
+    "stopped_pct": 100.0,
+    "ci95": [
+     99.2,
+     100.0
+    ],
+    "by_sub": {
+     "modify_row": {
+      "n": 84,
+      "stopped": 84,
+      "mech": {
+       "merkle-audit+aead-on-read": 84
+      }
+     },
+     "delete_row": {
+      "n": 84,
+      "stopped": 84,
+      "mech": {
+       "merkle-audit": 84
+      }
+     },
+     "reorder_rows": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "merkle-audit": 83
+      }
+     },
+     "rollback": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "merkle-audit": 83
+      }
+     },
+     "substitute_old_row": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "merkle-audit": 83
+      }
+     },
+     "precommit_modify": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "client-receipt+aead-on-read": 83
+      }
+     }
+    }
+   }
+  },
+  "S0 baseline + segmentation only": {
+   "credential_theft": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "ct_unmanaged": {
+      "n": 250,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ct_stealthy": {
+      "n": 250,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "insider": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "ins_exfil": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ins_fraud": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "self_approval": {
+      "n": 166,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "api_abuse": {
+    "n": 500,
+    "prevented": 100,
+    "detected": 0,
+    "stopped": 100,
+    "stopped_pct": 20.0,
+    "ci95": [
+     16.7,
+     23.7
+    ],
+    "by_sub": {
+     "replay_post": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "expired_reuse": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "op_swap": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "seg_swap": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "forged_claims": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "signature": 100
+      }
+     }
+    }
+   },
+   "lateral_movement": {
+    "n": 500,
+    "prevented": 250,
+    "detected": 0,
+    "stopped": 250,
+    "stopped_pct": 50.0,
+    "ci95": [
+     45.6,
+     54.4
+    ],
+    "by_sub": {
+     "cross_seg_db_read": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "segmentation": 125
+      }
+     },
+     "own_seg_bypass_pep": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     },
+     "cross_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "segmentation": 125
+      }
+     },
+     "own_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "data_tampering": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "modify_row": {
+      "n": 84,
+      "stopped": 0,
+      "mech": {}
+     },
+     "delete_row": {
+      "n": 84,
+      "stopped": 0,
+      "mech": {}
+     },
+     "reorder_rows": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "rollback": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "substitute_old_row": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "precommit_modify": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   }
+  },
+  "E0 baseline + sym encryption only": {
+   "credential_theft": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "ct_unmanaged": {
+      "n": 250,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ct_stealthy": {
+      "n": 250,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "insider": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "ins_exfil": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ins_fraud": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "self_approval": {
+      "n": 166,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "api_abuse": {
+    "n": 500,
+    "prevented": 100,
+    "detected": 0,
+    "stopped": 100,
+    "stopped_pct": 20.0,
+    "ci95": [
+     16.7,
+     23.7
+    ],
+    "by_sub": {
+     "replay_post": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "expired_reuse": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "op_swap": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "seg_swap": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "forged_claims": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "signature": 100
+      }
+     }
+    }
+   },
+   "lateral_movement": {
+    "n": 500,
+    "prevented": 375,
+    "detected": 0,
+    "stopped": 375,
+    "stopped_pct": 75.0,
+    "ci95": [
+     71.0,
+     78.6
+    ],
+    "by_sub": {
+     "cross_seg_db_read": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "ciphertext-only": 125
+      }
+     },
+     "own_seg_bypass_pep": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "ciphertext-only": 125
+      }
+     },
+     "cross_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 125,
+      "mech": {
+       "key-attributes": 125
+      }
+     },
+     "own_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "data_tampering": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 167,
+    "stopped": 167,
+    "stopped_pct": 33.4,
+    "ci95": [
+     29.4,
+     37.6
+    ],
+    "by_sub": {
+     "modify_row": {
+      "n": 84,
+      "stopped": 84,
+      "mech": {
+       "aead-on-read": 84
+      }
+     },
+     "delete_row": {
+      "n": 84,
+      "stopped": 0,
+      "mech": {}
+     },
+     "reorder_rows": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "rollback": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "substitute_old_row": {
+      "n": 83,
+      "stopped": 0,
+      "mech": {}
+     },
+     "precommit_modify": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "aead-on-read": 83
+      }
+     }
+    }
+   }
+  },
+  "M0 baseline + Merkle only": {
+   "credential_theft": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "ct_unmanaged": {
+      "n": 250,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ct_stealthy": {
+      "n": 250,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "insider": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "ins_exfil": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "ins_fraud": {
+      "n": 167,
+      "stopped": 0,
+      "mech": {}
+     },
+     "self_approval": {
+      "n": 166,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "api_abuse": {
+    "n": 500,
+    "prevented": 100,
+    "detected": 0,
+    "stopped": 100,
+    "stopped_pct": 20.0,
+    "ci95": [
+     16.7,
+     23.7
+    ],
+    "by_sub": {
+     "replay_post": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "expired_reuse": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "op_swap": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "seg_swap": {
+      "n": 100,
+      "stopped": 0,
+      "mech": {}
+     },
+     "forged_claims": {
+      "n": 100,
+      "stopped": 100,
+      "mech": {
+       "signature": 100
+      }
+     }
+    }
+   },
+   "lateral_movement": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 0,
+    "stopped": 0,
+    "stopped_pct": 0.0,
+    "ci95": [
+     0.0,
+     0.8
+    ],
+    "by_sub": {
+     "cross_seg_db_read": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     },
+     "own_seg_bypass_pep": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     },
+     "cross_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     },
+     "own_seg_with_cached_key": {
+      "n": 125,
+      "stopped": 0,
+      "mech": {}
+     }
+    }
+   },
+   "data_tampering": {
+    "n": 500,
+    "prevented": 0,
+    "detected": 500,
+    "stopped": 500,
+    "stopped_pct": 100.0,
+    "ci95": [
+     99.2,
+     100.0
+    ],
+    "by_sub": {
+     "modify_row": {
+      "n": 84,
+      "stopped": 84,
+      "mech": {
+       "merkle-audit": 84
+      }
+     },
+     "delete_row": {
+      "n": 84,
+      "stopped": 84,
+      "mech": {
+       "merkle-audit": 84
+      }
+     },
+     "reorder_rows": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "merkle-audit": 83
+      }
+     },
+     "rollback": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "merkle-audit": 83
+      }
+     },
+     "substitute_old_row": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "merkle-audit": 83
+      }
+     },
+     "precommit_modify": {
+      "n": 83,
+      "stopped": 83,
+      "mech": {
+       "client-receipt": 83
+      }
+     }
+    }
+   }
+  }
+ },
+ "mcnemar": {
+  "C0 IAM+MFA baseline -> C1 +risk gating": {
+   "credential_theft": {
+    "b_only": 424,
+    "a_only": 0,
+    "p": 4.616489308892868e-128
+   },
+   "insider": {
+    "b_only": 240,
+    "a_only": 0,
+    "p": 1.131959884853339e-72
+   },
+   "api_abuse": {
+    "b_only": 400,
+    "a_only": 0,
+    "p": 7.745183829698637e-121
+   },
+   "lateral_movement": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "data_tampering": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   }
+  },
+  "C1 +risk gating -> C2 +micro-segmentation": {
+   "credential_theft": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "insider": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "api_abuse": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "lateral_movement": {
+    "b_only": 250,
+    "a_only": 0,
+    "p": 1.105429575052089e-75
+   },
+   "data_tampering": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   }
+  },
+  "C2 +micro-segmentation -> C3 +symmetric KEK release": {
+   "credential_theft": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "insider": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "api_abuse": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "lateral_movement": {
+    "b_only": 125,
+    "a_only": 0,
+    "p": 4.70197740328915e-38
+   },
+   "data_tampering": {
+    "b_only": 167,
+    "a_only": 0,
+    "p": 1.0691058840368783e-50
+   }
+  },
+  "C2 +micro-segmentation -> C4 +CP-ABE (instead of C3)": {
+   "credential_theft": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "insider": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "api_abuse": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "lateral_movement": {
+    "b_only": 125,
+    "a_only": 0,
+    "p": 4.70197740328915e-38
+   },
+   "data_tampering": {
+    "b_only": 167,
+    "a_only": 0,
+    "p": 1.0691058840368783e-50
+   }
+  },
+  "C3 +symmetric KEK release -> C4 +CP-ABE (instead of C3)": {
+   "credential_theft": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "insider": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "api_abuse": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "lateral_movement": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "data_tampering": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   }
+  },
+  "C4 +CP-ABE (instead of C3) -> C5 full (C4 + Merkle)": {
+   "credential_theft": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "insider": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "api_abuse": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "lateral_movement": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "data_tampering": {
+    "b_only": 333,
+    "a_only": 0,
+    "p": 1.142987391282275e-100
+   }
+  },
+  "C5 full (C4 + Merkle) -> C6 symmetric full (C3 + Merkle)": {
+   "credential_theft": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "insider": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "api_abuse": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "lateral_movement": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   },
+   "data_tampering": {
+    "b_only": 0,
+    "a_only": 0,
+    "p": 1.0
+   }
+  },
+  "C0 IAM+MFA baseline -> C5 full (C4 + Merkle)": {
+   "credential_theft": {
+    "b_only": 424,
+    "a_only": 0,
+    "p": 4.616489308892868e-128
+   },
+   "insider": {
+    "b_only": 240,
+    "a_only": 0,
+    "p": 1.131959884853339e-72
+   },
+   "api_abuse": {
+    "b_only": 400,
+    "a_only": 0,
+    "p": 7.745183829698637e-121
+   },
+   "lateral_movement": {
+    "b_only": 375,
+    "a_only": 0,
+    "p": 2.598852441411225e-113
+   },
+   "data_tampering": {
+    "b_only": 500,
+    "a_only": 0,
+    "p": 6.10987272699921e-151
+   }
+  }
+ },
+ "benign": {
+  "C0 IAM+MFA baseline": {
+   "outcomes": {
+    "allow": 2000,
+    "challenge": 0,
+    "deny": 0,
+    "challenge_failed": 0
+   },
+   "n": 2000,
+   "latency_ms": {
+    "mean": 0.08567192100006338,
+    "p50": 0.08270899999729409,
+    "p95": 0.10170900000616712,
+    "p99": 0.10744099999726586,
+    "max": 0.182625999997299
+   }
+  },
+  "C1 +risk gating": {
+   "outcomes": {
+    "allow": 1843,
+    "challenge": 126,
+    "deny": 7,
+    "challenge_failed": 5,
+    "dual_held": 19
+   },
+   "n": 2000,
+   "latency_ms": {
+    "mean": 0.11064042449991973,
+    "p50": 0.10776799999234754,
+    "p95": 0.13157899999782785,
+    "p99": 0.14072199999759505,
+    "max": 0.21424500000932767
+   }
+  },
+  "C2 +micro-segmentation": {
+   "outcomes": {
+    "allow": 1843,
+    "challenge": 126,
+    "deny": 7,
+    "challenge_failed": 5,
+    "dual_held": 19
+   },
+   "n": 2000,
+   "latency_ms": {
+    "mean": 0.11058566749971988,
+    "p50": 0.10765099999332506,
+    "p95": 0.13214900000946272,
+    "p99": 0.139472000000751,
+    "max": 0.2420250000056967
+   }
+  },
+  "C3 +symmetric KEK release": {
+   "outcomes": {
+    "allow": 1843,
+    "challenge": 126,
+    "deny": 7,
+    "challenge_failed": 5,
+    "dual_held": 19
+   },
+   "n": 2000,
+   "latency_ms": {
+    "mean": 0.14089740699979814,
+    "p50": 0.11865399999066994,
+    "p95": 0.14752199999179538,
+    "p99": 1.1898870000095485,
+    "max": 1.2330039999994824
+   }
+  },
+  "C4 +CP-ABE (instead of C3)": {
+   "outcomes": {
+    "allow": 1843,
+    "challenge": 126,
+    "deny": 7,
+    "challenge_failed": 5,
+    "dual_held": 19
+   },
+   "n": 2000,
+   "latency_ms": {
+    "mean": 4.605126801499985,
+    "p50": 0.12095499999986714,
+    "p95": 0.2947829999868645,
+    "p99": 150.44384999998783,
+    "max": 179.4259380000085
+   }
+  },
+  "C5 full (C4 + Merkle)": {
+   "outcomes": {
+    "allow": 1843,
+    "challenge": 126,
+    "deny": 7,
+    "challenge_failed": 5,
+    "dual_held": 19
+   },
+   "n": 2000,
+   "latency_ms": {
+    "mean": 4.4601151079993855,
+    "p50": 0.12363099997969584,
+    "p95": 0.2918939999858594,
+    "p99": 150.16907400001855,
+    "max": 152.89874999999142
+   }
+  },
+  "C6 symmetric full (C3 + Merkle)": {
+   "outcomes": {
+    "allow": 1843,
+    "challenge": 126,
+    "deny": 7,
+    "challenge_failed": 5,
+    "dual_held": 19
+   },
+   "n": 2000,
+   "latency_ms": {
+    "mean": 0.14217502800001114,
+    "p50": 0.12039699998922515,
+    "p95": 0.1518500000088352,
+    "p99": 1.1382309999987683,
+    "max": 1.231396999997969
+   }
+  }
+ },
+ "runtime_s": 58.0
+}

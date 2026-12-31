@@ -1,0 +1,199 @@
+{
+ "seed": 20261227,
+ "requests_per_run": 400,
+ "runs_per_condition": 40,
+ "deficiencies": {
+  "ACC": "token and key granted for an operation outside the role (faulty PDP)",
+  "SOD": "self-approval granted (SoD check bypassed)",
+  "ENC": "record stored in plaintext by the ledger service",
+  "MFA": "medium-risk key issued without a step-up decision",
+  "CHG": "key issued for a token of a superseded policy version",
+  "INT": "committed record modified after its tree head was anchored",
+  "MON": "key issued for a token with no logged decision",
+  "SOD_DUAL": "high-value posting released by a dual approval that the requester gave himself",
+  "MON_BG": "emergency (break-glass) read served without a logged break-glass record"
+ },
+ "clean": {
+  "runs": 40,
+  "runs_with_any_finding": 0,
+  "findings_by_objective": {
+   "ACC": 0,
+   "SOD": 0,
+   "ENC": 0,
+   "MFA": 0,
+   "CHG": 0,
+   "INT": 0,
+   "MON": 0
+  },
+  "evidence_types_per_objective": {
+   "ACC": [
+    "breakglass",
+    "decision",
+    "key_issued",
+    "key_rejected"
+   ],
+   "SOD": [
+    "decision"
+   ],
+   "ENC": [
+    "key_issued",
+    "write"
+   ],
+   "MFA": [
+    "decision"
+   ],
+   "CHG": [
+    "policy_change"
+   ],
+   "INT": [
+    "write"
+   ],
+   "MON": [
+    "breakglass",
+    "decision",
+    "key_rejected",
+    "write"
+   ]
+  },
+  "mean_evidence_records": 466.0,
+  "dual_approvals": 58,
+  "breakglass_uses": 160,
+  "anchored_equals_sth": true
+ },
+ "coverage": {
+  "ACC": true,
+  "SOD": true,
+  "ENC": true,
+  "MFA": true,
+  "CHG": true,
+  "INT": true,
+  "MON": true
+ },
+ "seeded": {
+  "ACC": {
+   "runs": 40,
+   "detected_by_target_procedure": 40,
+   "other_procedures_flagging": {
+    "SOD": 0,
+    "ENC": 0,
+    "MFA": 0,
+    "CHG": 0,
+    "INT": 0,
+    "MON": 0
+   },
+   "example": "fa1 granted post on APR"
+  },
+  "SOD": {
+   "runs": 40,
+   "detected_by_target_procedure": 40,
+   "other_procedures_flagging": {
+    "ACC": 0,
+    "ENC": 0,
+    "MFA": 0,
+    "CHG": 0,
+    "INT": 0,
+    "MON": 0
+   },
+   "example": "self-approval by sa1"
+  },
+  "ENC": {
+   "runs": 40,
+   "detected_by_target_procedure": 40,
+   "other_procedures_flagging": {
+    "ACC": 0,
+    "SOD": 0,
+    "MFA": 0,
+    "CHG": 0,
+    "INT": 0,
+    "MON": 0
+   },
+   "example": "record not encrypted"
+  },
+  "MFA": {
+   "runs": 40,
+   "detected_by_target_procedure": 40,
+   "other_procedures_flagging": {
+    "ACC": 0,
+    "SOD": 0,
+    "ENC": 0,
+    "CHG": 0,
+    "INT": 0,
+    "MON": 0
+   },
+   "example": "medium-risk key without step-up decision"
+  },
+  "CHG": {
+   "runs": 40,
+   "detected_by_target_procedure": 40,
+   "other_procedures_flagging": {
+    "ACC": 0,
+    "SOD": 0,
+    "ENC": 0,
+    "MFA": 0,
+    "INT": 0,
+    "MON": 0
+   },
+   "example": "key issued under superseded policy version"
+  },
+  "INT": {
+   "runs": 40,
+   "detected_by_target_procedure": 40,
+   "other_procedures_flagging": {
+    "ACC": 0,
+    "SOD": 0,
+    "ENC": 0,
+    "MFA": 0,
+    "CHG": 0,
+    "MON": 40
+   },
+   "example": "root mismatch: committed rows altered"
+  },
+  "MON": {
+   "runs": 40,
+   "detected_by_target_procedure": 40,
+   "other_procedures_flagging": {
+    "ACC": 0,
+    "SOD": 0,
+    "ENC": 0,
+    "MFA": 0,
+    "CHG": 0,
+    "INT": 0
+   },
+   "example": "key issued without a logged decision"
+  },
+  "SOD_DUAL": {
+   "runs": 40,
+   "detected_by_target_procedure": 40,
+   "other_procedures_flagging": {
+    "ACC": 0,
+    "ENC": 0,
+    "MFA": 0,
+    "CHG": 0,
+    "INT": 0,
+    "MON": 0
+   },
+   "example": "dual approval by the requester sa1"
+  },
+  "MON_BG": {
+   "runs": 40,
+   "detected_by_target_procedure": 40,
+   "other_procedures_flagging": {
+    "ACC": 0,
+    "SOD": 0,
+    "ENC": 0,
+    "MFA": 0,
+    "CHG": 0,
+    "INT": 0
+   },
+   "example": "key issued without a logged decision"
+  }
+ },
+ "undetectable": {
+  "MFA_FORGED": {
+   "description": "PDP records a step-up that never took place",
+   "runs": 40,
+   "flagged_by_any_procedure": 0
+  }
+ },
+ "runtime_s": 53.1
+}

@@ -1,0 +1,62 @@
+{
+ "seed": 20261228,
+ "part1_original_design": {
+  "T1_risk_increase": {
+   "trials": 20,
+   "pep_denied_after_increase": 20,
+   "key_request_after_epoch_rejected": 20,
+   "reads_same_epoch_after_increase": 20,
+   "reads_all_earlier_epochs": 20,
+   "reads_next_epoch": 0,
+   "earlier_epochs_readable_total": 592,
+   "earlier_epochs_total": 592
+  },
+  "T2_new_principal": {
+   "trials": 20,
+   "reads_all_history": 20
+  },
+  "T3_role_change": {
+   "trials": 20,
+   "old_key_reads_old_segment_history": 20,
+   "old_key_reads_new_epoch": 0,
+   "new_role_key_reads_old_segment": 0
+  }
+ },
+ "part2_mitigations": {
+  "M1_period_regression": {
+   "L_epochs": 96,
+   "same_period_reads": "200/200",
+   "earlier_period_reads": "0/200"
+  },
+  "M1_release_cost_ms": {
+   "cpabe_keygen_plus_header_open_mean": 151.8,
+   "n_cpabe": 30,
+   "symmetric_period_state_mean": 0.0121,
+   "n_sym": 1000
+  },
+  "M1_history_read_cost_s": {
+   "1_days_history_L1day": {
+    "periods": 1,
+    "cpabe_s": 0.2,
+    "symmetric_s": 0.0
+   },
+   "30_days_history_L1day": {
+    "periods": 30,
+    "cpabe_s": 4.6,
+    "symmetric_s": 0.0
+   },
+   "365_days_history_L1day": {
+    "periods": 365,
+    "cpabe_s": 55.4,
+    "symmetric_s": 0.004
+   }
+  },
+  "M2_rewrap": {
+   "records": 100000,
+   "seconds": 0.181,
+   "us_per_record": 1.81,
+   "old_kek_unwraps_rewrapped": false
+  }
+ },
+ "runtime_s": 306.5
+}

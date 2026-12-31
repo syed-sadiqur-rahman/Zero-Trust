@@ -1,0 +1,37 @@
+{
+ "seed": 20270102,
+ "failure_modes": {
+  "ATRE": {
+   "mean_served_pct": 0.0,
+   "min_pct": 0.0,
+   "max_pct": 0.0
+  },
+  "CASA": {
+   "mean_served_pct": 65.8,
+   "min_pct": 1.2,
+   "max_pct": 99.9
+  },
+  "KMS": {
+   "mean_served_pct": 100.0,
+   "min_pct": 100.0,
+   "max_pct": 100.0
+  },
+  "setup": {
+   "runs": 200,
+   "outage_s": 600.0,
+   "workload": "balanced 70/30, 100 principals, T_ep 900 s, 20 req/s",
+   "period_epochs": 96
+  }
+ },
+ "break_glass": {
+  "trials": 100,
+  "two_approvers_ok": "100/100",
+  "single_approver_rejected": "100/100",
+  "outsider_cosigner_rejected": "100/100",
+  "expired_rejected": "100/100",
+  "write_rejected": "100/100",
+  "other_segment_rejected": "100/100",
+  "uses_logged_and_flagged_for_review": "100/100"
+ },
+ "runtime_s": 7.1
+}

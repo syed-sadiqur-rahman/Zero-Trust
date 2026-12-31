@@ -1,0 +1,5 @@
+{
+ "window_grant_inside_readable": "60/60",
+ "window_grant_outside_readable": "0/60",
+ "new_principal_earlier_periods_readable": "0/60"
+}

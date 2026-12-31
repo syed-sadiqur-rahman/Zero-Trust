@@ -1,0 +1,212 @@
+{
+ "sensitivity_population": {
+  "n_benign": 20000,
+  "n_reads": 16701,
+  "n_writes": 3299,
+  "allowed": 18802,
+  "challenged": 542,
+  "denied_mid_band_write": 656,
+  "denied_above_tau_h": 0,
+  "denial_rate_all": [
+   3.28,
+   3.04,
+   3.54
+  ],
+  "challenge_rate_all": [
+   2.71,
+   2.49,
+   2.94
+  ],
+  "challenge_rate_reads": [
+   3.25,
+   2.99,
+   3.53
+  ],
+  "denial_rate_writes": [
+   19.88,
+   18.56,
+   21.28
+  ],
+  "denial_by_op": {
+   "post": {
+    "n": 2217,
+    "denied": 431,
+    "rate": [
+     19.44,
+     17.85,
+     21.14
+    ]
+   },
+   "approve": {
+    "n": 1082,
+    "denied": 225,
+    "rate": [
+     20.79,
+     18.48,
+     23.31
+    ]
+   }
+  },
+  "capped_E7_values": {
+   "denied": 43,
+   "challenged": 0,
+   "n": 20000
+  }
+ },
+ "ablation_workload": {
+  "C0 IAM+MFA baseline": {
+   "n": 2000,
+   "allow": 2000,
+   "challenge": 0,
+   "deny": 0,
+   "challenge_failed": 0,
+   "denial_rate": [
+    0.0,
+    0.0,
+    0.19
+   ],
+   "challenge_rate": [
+    0.0,
+    0.0,
+    0.19
+   ],
+   "failed_challenge_rate": [
+    0.0,
+    0.0,
+    0.19
+   ]
+  },
+  "C1 +risk gating": {
+   "n": 2000,
+   "allow": 1858,
+   "challenge": 57,
+   "deny": 83,
+   "challenge_failed": 2,
+   "denial_rate": [
+    4.15,
+    3.36,
+    5.12
+   ],
+   "challenge_rate": [
+    2.95,
+    2.29,
+    3.79
+   ],
+   "failed_challenge_rate": [
+    0.1,
+    0.03,
+    0.36
+   ]
+  },
+  "C2 +micro-segmentation": {
+   "n": 2000,
+   "allow": 1858,
+   "challenge": 57,
+   "deny": 83,
+   "challenge_failed": 2,
+   "denial_rate": [
+    4.15,
+    3.36,
+    5.12
+   ],
+   "challenge_rate": [
+    2.95,
+    2.29,
+    3.79
+   ],
+   "failed_challenge_rate": [
+    0.1,
+    0.03,
+    0.36
+   ]
+  },
+  "C3 +symmetric KEK release": {
+   "n": 2000,
+   "allow": 1858,
+   "challenge": 57,
+   "deny": 83,
+   "challenge_failed": 2,
+   "denial_rate": [
+    4.15,
+    3.36,
+    5.12
+   ],
+   "challenge_rate": [
+    2.95,
+    2.29,
+    3.79
+   ],
+   "failed_challenge_rate": [
+    0.1,
+    0.03,
+    0.36
+   ]
+  },
+  "C4 +CP-ABE (instead of C3)": {
+   "n": 2000,
+   "allow": 1858,
+   "challenge": 57,
+   "deny": 83,
+   "challenge_failed": 2,
+   "denial_rate": [
+    4.15,
+    3.36,
+    5.12
+   ],
+   "challenge_rate": [
+    2.95,
+    2.29,
+    3.79
+   ],
+   "failed_challenge_rate": [
+    0.1,
+    0.03,
+    0.36
+   ]
+  },
+  "C5 full (C4 + Merkle)": {
+   "n": 2000,
+   "allow": 1858,
+   "challenge": 57,
+   "deny": 83,
+   "challenge_failed": 2,
+   "denial_rate": [
+    4.15,
+    3.36,
+    5.12
+   ],
+   "challenge_rate": [
+    2.95,
+    2.29,
+    3.79
+   ],
+   "failed_challenge_rate": [
+    0.1,
+    0.03,
+    0.36
+   ]
+  },
+  "C6 symmetric full (C3 + Merkle)": {
+   "n": 2000,
+   "allow": 1858,
+   "challenge": 57,
+   "deny": 83,
+   "challenge_failed": 2,
+   "denial_rate": [
+    4.15,
+    3.36,
+    5.12
+   ],
+   "challenge_rate": [
+    2.95,
+    2.29,
+    3.79
+   ],
+   "failed_challenge_rate": [
+    0.1,
+    0.03,
+    0.36
+   ]
+  }
+ }
+}

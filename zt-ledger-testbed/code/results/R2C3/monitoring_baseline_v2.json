@@ -1,0 +1,47 @@
+{
+ "credential_theft": {
+  "n": 500,
+  "monitoring_alerted": 424,
+  "gating_stopped": 424,
+  "alert_only": 0,
+  "gating_only": 0,
+  "mcnemar_p": 1.0,
+  "by_sub": {
+   "ct_unmanaged": {
+    "n": 250,
+    "alerted": 250,
+    "gated_stopped": 250
+   },
+   "ct_stealthy": {
+    "n": 250,
+    "alerted": 174,
+    "gated_stopped": 174
+   }
+  }
+ },
+ "insider": {
+  "n": 500,
+  "monitoring_alerted": 330,
+  "gating_stopped": 240,
+  "alert_only": 244,
+  "gating_only": 154,
+  "mcnemar_p": 7.494081095252951e-06,
+  "by_sub": {
+   "ins_exfil": {
+    "n": 167,
+    "alerted": 151,
+    "gated_stopped": 0
+   },
+   "ins_fraud": {
+    "n": 167,
+    "alerted": 167,
+    "gated_stopped": 74
+   },
+   "self_approval": {
+    "n": 166,
+    "alerted": 12,
+    "gated_stopped": 166
+   }
+  }
+ }
+}

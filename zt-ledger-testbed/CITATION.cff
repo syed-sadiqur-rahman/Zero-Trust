@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article below."
+title: "Testbed and data: Risk-Adaptive, Cryptographically Enforced Zero Trust Architecture for Cloud Financial Ledgers"
+type: software
+authors:
+  - family-names: Rahman
+    given-names: Syed Sadiqur
+    affiliation: "University of Prince Mugrin, Saudi Arabia"
+version: "2.0"
+date-released: "2026-12-31"
+license: MIT
+preferred-citation:
+  type: article
+  title: "A Risk-Adaptive, Cryptographically Enforced Zero Trust Architecture for Cloud Financial Ledgers with Verifiable Integrity and Compliance Traceability"
+  authors:
+    - family-names: Rahman
+      given-names: Syed Sadiqur
+  journal: "Information"
+  year: 2026
+  notes: "Revised version submitted; update with volume and DOI after publication."

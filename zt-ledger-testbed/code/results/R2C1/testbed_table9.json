@@ -1,0 +1,167 @@
+[
+ {
+  "category": "Credential theft",
+  "n": 500,
+  "b0": 0,
+  "zta": 324,
+  "b0_pct": 0.0,
+  "zta_pct": 64.8,
+  "b0_ci": [
+   0.0,
+   0.8
+  ],
+  "zta_ci": [
+   60.5,
+   68.9
+  ],
+  "delta_pp": 64.8,
+  "z": 21.89,
+  "p": 3.0496583986246754e-106,
+  "h": 1.87,
+  "miss_reduction_pct": 64.8,
+  "mcnemar": {
+   "b0_only": 0,
+   "zta_only": 324,
+   "p_exact": 5.852095443365248e-98
+  },
+  "p_holm": 3.0496583986246754e-106,
+  "ZTA_prevented_vs_detected": [
+   324,
+   0
+  ]
+ },
+ {
+  "category": "Insider threat",
+  "n": 500,
+  "b0": 0,
+  "zta": 333,
+  "b0_pct": 0.0,
+  "zta_pct": 66.6,
+  "b0_ci": [
+   0.0,
+   0.8
+  ],
+  "zta_ci": [
+   62.4,
+   70.6
+  ],
+  "delta_pp": 66.6,
+  "z": 22.34,
+  "p": 1.3838016607407914e-110,
+  "h": 1.91,
+  "miss_reduction_pct": 66.6,
+  "mcnemar": {
+   "b0_only": 0,
+   "zta_only": 333,
+   "p_exact": 1.142987391282275e-100
+  },
+  "p_holm": 2.767603321481583e-110,
+  "ZTA_prevented_vs_detected": [
+   333,
+   0
+  ]
+ },
+ {
+  "category": "Data tampering",
+  "n": 500,
+  "b0": 0,
+  "zta": 500,
+  "b0_pct": 0.0,
+  "zta_pct": 100.0,
+  "b0_ci": [
+   0.0,
+   0.8
+  ],
+  "zta_ci": [
+   99.2,
+   100.0
+  ],
+  "delta_pp": 100.0,
+  "z": 31.62,
+  "p": 1.795832784800317e-219,
+  "h": 3.14,
+  "miss_reduction_pct": 100.0,
+  "mcnemar": {
+   "b0_only": 0,
+   "zta_only": 500,
+   "p_exact": 6.10987272699921e-151
+  },
+  "p_holm": 8.979163924001585e-219,
+  "ZTA_prevented_vs_detected": [
+   0,
+   500
+  ]
+ },
+ {
+  "category": "API abuse",
+  "n": 500,
+  "b0": 100,
+  "zta": 500,
+  "b0_pct": 20.0,
+  "zta_pct": 100.0,
+  "b0_ci": [
+   16.7,
+   23.7
+  ],
+  "zta_ci": [
+   99.2,
+   100.0
+  ],
+  "delta_pp": 80.0,
+  "z": 25.82,
+  "p": 5.302850374626337e-147,
+  "h": 2.21,
+  "miss_reduction_pct": 100.0,
+  "mcnemar": {
+   "b0_only": 0,
+   "zta_only": 400,
+   "p_exact": 7.745183829698637e-121
+  },
+  "p_holm": 2.121140149850535e-146,
+  "ZTA_prevented_vs_detected": [
+   500,
+   0
+  ]
+ },
+ {
+  "category": "Lateral movement",
+  "n": 500,
+  "b0": 0,
+  "zta": 375,
+  "b0_pct": 0.0,
+  "zta_pct": 75.0,
+  "b0_ci": [
+   0.0,
+   0.8
+  ],
+  "zta_ci": [
+   71.0,
+   78.6
+  ],
+  "delta_pp": 75.0,
+  "z": 24.49,
+  "p": 1.6741679846916922e-132,
+  "h": 2.09,
+  "miss_reduction_pct": 75.0,
+  "mcnemar": {
+   "b0_only": 0,
+   "zta_only": 375,
+   "p_exact": 2.598852441411225e-113
+  },
+  "p_holm": 5.0225039540750765e-132,
+  "ZTA_prevented_vs_detected": [
+   375,
+   0
+  ]
+ },
+ {
+  "category": "Pooled",
+  "n": 2500,
+  "b0": 100,
+  "zta": 2032,
+  "b0_pct": 4.0,
+  "zta_pct": 81.28,
+  "miss_reduction_pct": 80.5,
+  "ZTA_prevented_vs_detected": null
+ }
+]

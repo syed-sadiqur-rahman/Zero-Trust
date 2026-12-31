@@ -1,0 +1,7 @@
+{
+ "kms_exposes_key_bytes": false,
+ "regression_within_period": true,
+ "reaches_previous_period": false,
+ "kms_signature_verifies": true,
+ "local_derivation_ms_per_release": 0.0136
+}

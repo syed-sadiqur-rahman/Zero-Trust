@@ -1,0 +1,33 @@
+{
+ "seed": 20261230,
+ "postings": {
+  "balanced_accepted": "1000/1000",
+  "unbalanced_rejected": "100/100",
+  "false_blinding_rejected": "100/100",
+  "lines_stored": 3015
+ },
+ "filtering_accounts_exact": "20/20",
+ "report_matches_ground_truth": "20/20",
+ "trial_balance_sum": 0,
+ "auditor_verification": {
+  "accounts_verified": "20/20",
+  "trial_balance_zero": true
+ },
+ "falsified_reports_detected": {
+  "balance_altered": "20/20",
+  "row_omitted": "20/20",
+  "row_omitted_with_consistent_balance_and_R": "20/20"
+ },
+ "ledger_commitment_tampering_detected": true,
+ "cost_ms": {
+  "client_commit_and_seal_per_line_mean": 0.942,
+  "ledger_balance_check_per_entry_mean": 0.733,
+  "report_20_accounts_total": 22.3,
+  "auditor_verify_20_accounts_total": 224.2,
+  "lines": 3015
+ },
+ "storage_bytes_per_line": {
+  "commitment": 46,
+  "tag": 64
+ }
+}

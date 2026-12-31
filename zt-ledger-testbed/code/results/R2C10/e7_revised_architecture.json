@@ -1,0 +1,100 @@
+{
+ "requests": 2000,
+ "decisions": {
+  "DENY": 63,
+  "ALLOW": 1392,
+  "STEPUP": 154,
+  "DENY_ROLE": 340,
+  "DENY_STEPUP": 20,
+  "DENY_SOD": 31
+ },
+ "heads_verified": true,
+ "n_sth": 1201,
+ "anchored": 1201,
+ "log_size": 2549,
+ "evidence_records": 2320,
+ "evidence_bytes_per_request": 261.6765,
+ "completeness": 1.0,
+ "complete": 2000,
+ "coverage": {
+  "ACC": true,
+  "SOD": true,
+  "ENC": true,
+  "MFA": true,
+  "CHG": true,
+  "INT": true,
+  "MON": true
+ },
+ "latency_ms": {
+  "read_cached": {
+   "mean": 0.10136770427088132,
+   "sd": 0.026372585042544045,
+   "median": 0.11006299996552116,
+   "p95": 0.14670699999896897,
+   "max": 0.24055900007624587,
+   "n": 1241
+  },
+  "read_newkey": {
+   "mean": 0.210577563385593,
+   "sd": 0.030810900778898722,
+   "median": 0.21300599996720848,
+   "p95": 0.25947800008907507,
+   "max": 0.32875400006560085,
+   "n": 71
+  },
+  "post": {
+   "mean": 0.21023471616022046,
+   "sd": 0.23156784070234673,
+   "median": 0.19094499998573156,
+   "p95": 0.280642000006992,
+   "max": 3.6008060000085607,
+   "n": 229
+  },
+  "deny": {
+   "mean": 0.0691193810561673,
+   "sd": 0.27717387814654065,
+   "median": 0.06770150008605924,
+   "p95": 0.09324699999524455,
+   "max": 5.939967000017532,
+   "n": 454
+  }
+ },
+ "keys_released": 84,
+ "dual_control": {
+  "held": 0,
+  "approved": 0,
+  "rejected_stepup": 0
+ },
+ "role_denials": {
+  "observed": 340,
+  "expected_from_design": 345.8,
+  "causes": {
+   "from_SYS_role (empty permission set)": 253,
+   "from_10pct_random_branch": 87
+  }
+ },
+ "completeness_by_class": {
+  "denied: decision record": {
+   "n": 454,
+   "complete": 454
+  },
+  "granted read, new key: decision + key issuance for (u, e, band)": {
+   "n": 71,
+   "complete": 71
+  },
+  "granted read, cached key: decision + key issuance for (u, e, band)": {
+   "n": 1241,
+   "complete": 1241
+  },
+  "granted posting: decision + key issuance + write + inclusion": {
+   "n": 229,
+   "complete": 229
+  },
+  "granted read without key: decision": {
+   "n": 5,
+   "complete": 5
+  }
+ },
+ "seed": 20261231,
+ "architecture": "revised (Params.revised())"
+}

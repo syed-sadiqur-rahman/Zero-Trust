@@ -1,0 +1,36 @@
+{
+ "policies": {
+  "APR": "((SEGAPR and ROLESA and (RBLOW or RBMED) and EP3) or (ROLEIA and (RBLOW or RBMED) and EP3))",
+  "FR": "((SEGFR and (ROLEFA or ROLESA) and (RBLOW or RBMED) and EP3) or (ROLEIA and (RBLOW or RBMED) and EP3))",
+  "AUD": "(ROLEIA and RBLOW and EP3)"
+ },
+ "matrix": {
+  "APR|FA|RBLOW": false,
+  "APR|FA|RBMED": false,
+  "APR|SA|RBLOW": true,
+  "APR|SA|RBMED": true,
+  "APR|IA|RBLOW": true,
+  "APR|IA|RBMED": true,
+  "APR|SYS|RBLOW": false,
+  "APR|SYS|RBMED": false,
+  "FR|FA|RBLOW": true,
+  "FR|FA|RBMED": true,
+  "FR|SA|RBLOW": true,
+  "FR|SA|RBMED": true,
+  "FR|IA|RBLOW": true,
+  "FR|IA|RBMED": true,
+  "FR|SYS|RBLOW": false,
+  "FR|SYS|RBMED": false,
+  "AUD|FA|RBLOW": false,
+  "AUD|FA|RBMED": false,
+  "AUD|SA|RBLOW": false,
+  "AUD|SA|RBMED": false,
+  "AUD|IA|RBLOW": true,
+  "AUD|IA|RBMED": false,
+  "AUD|SYS|RBLOW": false,
+  "AUD|SYS|RBMED": false
+ },
+ "risk_band_changes_outcome": [
+  "AUD|IA"
+ ]
+}

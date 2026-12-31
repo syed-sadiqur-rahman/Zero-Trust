@@ -1,0 +1,2 @@
+consistency with ATRE.decide: 3000/3000 identical decisions
+runtime 3.8 s
