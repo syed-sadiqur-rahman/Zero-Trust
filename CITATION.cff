@@ -6,15 +6,15 @@ authors:
   - family-names: Rahman
     given-names: Syed Sadiqur
     affiliation: "University of Prince Mugrin, Saudi Arabia"
-version: "1.0"
-date-released: "2026-12-11"
+version: "2.0"
+date-released: "2026-12-31"
 license: MIT
 preferred-citation:
   type: article
-  title: "A Risk-Adaptive, Cryptographically Enforced Zero Trust Architecture for Cloud Financial Ledgers with Continuous Integrity Verification and Compliance Traceability"
+  title: "A Risk-Adaptive, Cryptographically Enforced Zero Trust Architecture for Cloud Financial Ledgers with Verifiable Integrity and Compliance Traceability"
   authors:
     - family-names: Rahman
       given-names: Syed Sadiqur
-  journal: "Future Internet"
+  journal: "Information"
   year: 2026
-  notes: "Submitted; update with volume and DOI after publication."
+  notes: "Revised version submitted; update with volume and DOI after publication."

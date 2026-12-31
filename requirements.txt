@@ -1,2 +1,4 @@
 cryptography>=50.0
 charm-crypto-framework==0.62
+numpy>=2.0
+scipy>=1.13
