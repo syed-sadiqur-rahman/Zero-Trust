@@ -66,7 +66,7 @@ The original submission also reported aggregate results from an AWS prototype. I
 
 ```bash
 sudo apt-get install -y libgmp-dev libssl-dev flex bison autoconf automake libtool autoconf-archive
-git clone https://github.com/blynn/pbc.git
+git clone https://github.com/Zero-Trust.git
 cd pbc && ./setup && ./configure && make && sudo make install && sudo ldconfig && cd ..
 ```
 
